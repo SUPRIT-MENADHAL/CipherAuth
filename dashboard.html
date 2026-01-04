@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px 60px;
+            margin-top: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        h2#welcome {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .link-container {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .link-container a {
+            text-decoration: none;
+            color: #007bff;
+            font-size: 20px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .link-container a:hover {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 id="welcome">Welcome!</h2>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="link-container">
+    <a href="endec/index.html">Encryption & Decryption</a>
+</div>
+
+<script>
+    // Show logged-in username
+    const username = localStorage.getItem("loggedUser");
+
+    if (!username) {
+        alert("Not logged in!");
+        window.location.href = "login.html";
+    }
+
+    document.getElementById("welcome").innerText = "Welcome, " + username + "!";
+
+    // Logout function
+    function logout() {
+        localStorage.removeItem("loggedUser");
+        alert("Logged out!");
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>
